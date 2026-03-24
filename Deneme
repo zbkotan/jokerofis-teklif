@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joker Ofis — Teklif Formu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --red: #E8001D;
+    --red-dark: #C0001A;
+    --red-light: #FF1A35;
+    --black: #0D0D0D;
+    --dark: #1A1A1A;
+    --mid: #2E2E2E;
+    --grey: #8A8A8A;
+    --light: #F5F5F5;
+    --white: #FFFFFF;
+    --gold: #D4A843;
+    --success: #1DB954;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--dark);
+    border-bottom: 3px solid var(--red);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+  }
+
+  .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .logo-text span {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+
+  .header-badge {
+    background: var(--mid);
+    border: 1px solid #3a3a3a;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .page-title em {
+    color: var(--red);
+    font-style: normal;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--grey);
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+  }
+
+  /* ── STEP CARDS ── */
+  .step-card {
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-left: 4px solid var(--red);
+    margin-bottom: 20px;
+    padding: 32px 36px;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .step-card.active { border-left-color: var(--red); }
+  .step-card.done { border-left-color: var(--success); }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .step-num {
+    width: 36px;
+    height: 36px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+    clip-path: polygon(0 0, 80% 0, 100% 20%, 100% 100%, 20% 100%, 0 80%);
+  }
+  .step-card.done .step-num { background: var(--success); }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── FORM FIELDS ── */
+  .field-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .field-row:last-child { margin-bottom: 0; }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--grey);
+    text-transform: uppercase;
+  }
+
+  select, input {
+    background: var(--mid);
+    border: 1px solid #3a3a3a;
+    border-bottom: 2px solid var(--red);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  select:focus, input:focus {
+    border-color: var(--red-light);
+    background: #333;
+  }
+
+  select option { background: var(--mid); }
+
+  .select-wrap {
+    position: relative;
+  }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--red);
+    pointer-events: none;
+    font-size: 14px;
+  }
+
+  /* info chips */
+  .info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--mid);
+    border: 1px solid #3a3a3a;
+    padding: 11px 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gold);
+    width: 100%;
+  }
+
+  /* radio button group */
+  .radio-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .radio-btn {
+    flex: 1;
+    min-width: 120px;
+    position: relative;
+  }
+
+  .radio-btn input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .radio-btn label {
+    display: block;
+    text-align: center;
+    background: var(--mid);
+    border: 1px solid #3a3a3a;
+    border-bottom: 2px solid transparent;
+    padding: 12px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  .radio-btn input:checked + label {
+    background: rgba(232, 0, 29, 0.12);
+    border-bottom-color: var(--red);
+    color: var(--white);
+  }
+
+  /* ── RESULT PANEL ── */
+  #result-panel {
+    display: none;
+    background: var(--dark);
+    border: 1px solid #2a2a2a;
+    border-top: 4px solid var(--red);
+    padding: 36px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.4s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .result-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .result-badge {
+    background: var(--red);
+    padding: 4px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .price-box {
+    background: var(--mid);
+    border: 1px solid #3a3a3a;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .price-box.main {
+    background: rgba(232, 0, 29, 0.1);
+    border-color: var(--red);
+    grid-column: 1 / -1;
+  }
+
+  .price-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 8px;
+  }
+
+  .price-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .price-box.main .price-value {
+    font-size: 52px;
+    color: var(--red-light);
+  }
+
+  .price-unit {
+    font-size: 13px;
+    color: var(--grey);
+    margin-top: 4px;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.03);
+    border-left: 2px solid var(--mid);
+    font-size: 13px;
+  }
+
+  .detail-key { color: var(--grey); }
+  .detail-val { font-weight: 600; color: var(--white); }
+  .detail-val.highlight { color: var(--gold); }
+
+  .min-price-note {
+    background: rgba(212, 168, 67, 0.08);
+    border: 1px solid rgba(212, 168, 67, 0.2);
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 14px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    flex: 1;
+  }
+  .btn-primary:hover { background: var(--red-dark); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid #3a3a3a;
+    flex: 1;
+  }
+  .btn-secondary:hover { border-color: var(--grey); }
+
+  .btn-pdf {
+    background: var(--white);
+    color: var(--black);
+    flex: 1;
+  }
+  .btn-pdf:hover { background: #e0e0e0; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid #1a1a1a;
+    font-size: 12px;
+    color: #444;
+    letter-spacing: 1px;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #2a2a2a, transparent);
+    margin: 8px 0 24px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header { padding: 0 20px; }
+    main { padding: 32px 16px 60px; }
+    .step-card { padding: 24px 20px; }
+    .field-row { grid-template-columns: 1fr; gap: 6px; }
+    .price-grid { grid-template-columns: 1fr; }
+    .price-box.main { grid-column: 1; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .page-title { font-size: 34px; }
+  }
+
+  /* pulse on calc */
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .calculating { animation: pulse 0.8s infinite; pointer-events: none; }
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-mark">JO</div>
+    <div class="logo-text">
+      Joker Ofis
+      <span>Teklif Sistemi</span>
+    </div>
+  </div>
+  <div class="header-badge">Personel Portalı</div>
+</header>
+
+<main>
+  <h1 class="page-title">Ofis <em>Teklif</em><br>Formu</h1>
+  <p class="page-subtitle">Sarı alanları doldurun · Fiyat otomatik hesaplanır · PDF olarak indirin</p>
+
+  <!-- STEP 1 -->
+
+  <div class="step-card active" id="card-1">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">Şube &amp; Oda Seçimi</div>
+    </div>
+
+```
+<div class="field-row">
+  <label>Şube</label>
+  <div class="select-wrap">
+    <select id="sube" onchange="onSubeChange()">
+      <option value="">— Şube seçin —</option>
+      <option>Ataköy</option>
+      <option>Ataşehir</option>
+      <option>Maltepe</option>
+      <option>Mecidiyeköy</option>
+      <option>Ümraniye-1</option>
+      <option>Ümraniye-11</option>
+    </select>
+  </div>
+</div>
+
+<div class="field-row">
+  <label>Oda No</label>
+  <div class="select-wrap">
+    <select id="oda" onchange="onOdaChange()" disabled>
+      <option value="">— Önce şube seçin —</option>
+    </select>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="field-row">
+  <label>Oda Büyüklüğü</label>
+  <div class="info-chip" id="chip-m2">— m²</div>
+</div>
+
+<div class="field-row">
+  <label>Şerefiye Puanı</label>
+  <div class="info-chip" id="chip-serefiye">—</div>
+</div>
+
+<div class="field-row">
+  <label>Şerefiye Katsayısı</label>
+  <div class="info-chip" id="chip-serefiye-kat">—</div>
+</div>
+```
+
+  </div>
+
+  <!-- STEP 2 -->
+
+  <div class="step-card" id="card-2">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-title">Doluluk Durumu</div>
+    </div>
+    <div class="field-row">
+      <label>Şube Doluluk Oranı</label>
+      <div class="radio-group" id="doluluk-group">
+        <div class="radio-btn">
+          <input type="radio" name="doluluk" id="d1" value="%0-24 (Çok Düşük)" onchange="hesapla()">
+          <label for="d1">%0–24<br><small style="font-size:10px;font-weight:400">Çok Düşük</small></label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="doluluk" id="d2" value="%25-49 (Düşük)" onchange="hesapla()">
+          <label for="d2">%25–49<br><small style="font-size:10px;font-weight:400">Düşük</small></label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="doluluk" id="d3" value="%50-79 (Orta)" onchange="hesapla()" checked>
+          <label for="d3">%50–79<br><small style="font-size:10px;font-weight:400">Orta</small></label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="doluluk" id="d4" value="%80-89 (Yüksek)" onchange="hesapla()">
+          <label for="d4">%80–89<br><small style="font-size:10px;font-weight:400">Yüksek</small></label>
+        </div>
+        <div class="radio-btn">
+          <input type="radio" name="doluluk" id="d5" value="%90+ (Maksimum)" onchange="hesapla()">
+          <label for="d5">%90+<br><small style="font-size:10px;font-weight:400">Maksimum</small></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+
+  <div class="step-card" id="card-3">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-title">Broker &amp; Ödeme</div>
+    </div>
+
+```
+<div class="field-row">
+  <label>Broker Var mı?</label>
+  <div class="radio-group">
+    <div class="radio-btn">
+      <input type="radio" name="broker" id="b1" value="Hayır" onchange="hesapla()" checked>
+      <label for="b1">Hayır<br><small style="font-size:10px;font-weight:400">Doğrudan Satış</small></label>
+    </div>
+    <div class="radio-btn">
+      <input type="radio" name="broker" id="b2" value="Evet" onchange="hesapla()">
+      <label for="b2">Evet<br><small style="font-size:10px;font-weight:400">+%10 Komisyon</small></label>
+    </div>
+  </div>
+</div>
+
+<div class="field-row" style="margin-top:16px">
+  <label>Ödeme Vadesi</label>
+  <div class="radio-group">
+    <div class="radio-btn">
+      <input type="radio" name="odeme" id="o1" value="Aylık" onchange="hesapla()" checked>
+      <label for="o1">Aylık<br><small style="font-size:10px;font-weight:400">Standart</small></label>
+    </div>
+    <div class="radio-btn">
+      <input type="radio" name="odeme" id="o2" value="6 Aylık Peşin" onchange="hesapla()">
+      <label for="o2">6 Aylık Peşin<br><small style="font-size:10px;font-weight:400">-%5 İndirim</small></label>
+    </div>
+    <div class="radio-btn">
+      <input type="radio" name="odeme" id="o3" value="Yıllık Peşin" onchange="hesapla()">
+      <label for="o3">Yıllık Peşin<br><small style="font-size:10px;font-weight:400">-%10 İndirim</small></label>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- RESULT -->
+
+  <div id="result-panel">
+    <div class="result-header">
+      <div class="result-title">Hesaplanan Teklif</div>
+      <div class="result-badge">Dinamik Fiyat</div>
+    </div>
+
+```
+<div class="price-grid">
+  <div class="price-box main">
+    <div class="price-label">Aylık Teklif Fiyatı (KDV Hariç)</div>
+    <div class="price-value" id="res-aylik">—</div>
+    <div class="price-unit">Türk Lirası / Ay</div>
+  </div>
+  <div class="price-box">
+    <div class="price-label">6 Aylık Toplam</div>
+    <div class="price-value" id="res-6ay">—</div>
+    <div class="price-unit">₺</div>
+  </div>
+  <div class="price-box">
+    <div class="price-label">Yıllık Toplam</div>
+    <div class="price-value" id="res-yillik">—</div>
+    <div class="price-unit">₺</div>
+  </div>
+  <div class="price-box">
+    <div class="price-label">Standart Fiyat</div>
+    <div class="price-value" id="res-standart" style="font-size:28px;color:var(--grey)">—</div>
+    <div class="price-unit">₺/ay</div>
+  </div>
+</div>
+
+<div class="min-price-note">
+  <span>⚠</span>
+  <span>Taban Fiyat: <strong id="res-taban">—</strong> ₺/ay — Bu fiyatın altına inilmemelidir (hedef kârın %20'si esas alınmıştır).</span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-row">
+    <span class="detail-key">Şube</span>
+    <span class="detail-val" id="d-sube">—</span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-key">Oda No</span>
+    <span class="detail-val" id="d-oda">—</span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-key">Alan</span>
+    <span class="detail-val" id="d-m2">—</span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-key">Şerefiye Katsayısı</span>
+    <span class="detail-val highlight" id="d-serefiyekat">—</span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-key">Doluluk Katsayısı</span>
+    <span class="detail-val highlight" id="d-dolulukkat">—</span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-key">Broker Katsayısı</span>
+    <span class="detail-val highlight" id="d-brokerkat">—</span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-key">Ödeme Katsayısı</span>
+    <span class="detail-val highlight" id="d-odemekat">—</span>
+  </div>
+  <div class="detail-row">
+    <span class="detail-key">Baz m² Fiyatı</span>
+    <span class="detail-val" id="d-bazfiyat">—</span>
+  </div>
+</div>
+
+<div class="btn-row">
+  <button class="btn btn-pdf" onclick="indir()">⬇ PDF Olarak İndir</button>
+  <button class="btn btn-secondary" onclick="sifirla()">✕ Sıfırla</button>
+</div>
+```
+
+  </div>
+
+  <!-- CALCULATE BUTTON -->
+
+  <div id="hesapla-wrap" style="display:none">
+    <button class="btn btn-primary" style="width:100%" onclick="hesapla()">Fiyat Hesapla →</button>
+  </div>
+
+</main>
+
+<footer>
+  © 2025 Joker Ofis · Tüm hakları saklıdır · Dahili Kullanım
+</footer>
+
+<script>
+// ══════════════════════════════════════════════
+//  VERİ TABANI — Excel'den aktarıldı
+// ══════════════════════════════════════════════
+const ODALAR = [
+  ["Ataköy","601",6,3],["Ataköy","602",6,4],["Ataköy","603",6,4],
+  ["Ataköy","604",6,5],["Ataköy","605",14,5],["Ataköy","606",12,4],
+  ["Ataköy","607",4,3],["Ataköy","608",4,3],["Ataköy","609",9,3],
+  ["Ataköy","610",4,3],["Ataköy","612",4,3],["Ataköy","613",7,3],
+  ["Ataköy","614",8,3],["Ataköy","615",8,3],["Ataköy","616",8,3],
+  ["Ataköy","617",10,3],["Ataköy","618",12,5],["Ataköy","619",8,5],
+  ["Ataköy","620",14,5],["Ataköy","621",8,5],["Ataköy","622",7,5],["Ataköy","623",18,4],
+  ["Ataşehir","801",7,3],["Ataşehir","802",23,3],["Ataşehir","803",20,5],
+  ["Ataşehir","804",24,5],["Ataşehir","805",11,4],
+  ["Maltepe","901",8,5],["Maltepe","902",11,5],["Maltepe","903",19,5],
+  ["Maltepe","904",16,5],["Maltepe","905",7,5],["Maltepe","906",10,5],
+  ["Maltepe","907",13,5],["Maltepe","908",15,5],["Maltepe","909",8,5],
+  ["Maltepe","910",11,5],["Maltepe","911",12,5],["Maltepe","912",8,5],
+  ["Maltepe","913",8,5],["Maltepe","915",11,5],["Maltepe","916",8,5],
+  ["Maltepe","917",8,5],["Maltepe","918",15,5],["Maltepe","919",12,5],
+  ["Maltepe","920",11,5],["Maltepe","921",8,5],["Maltepe","922",12,5],
+  ["Maltepe","923-924",23,5],["Maltepe","925",8,5],["Maltepe","926",12,5],
+  ["Maltepe","927",8,5],["Maltepe","930",5,3],["Maltepe","931",5,3],
+  ["Maltepe","932",5,3],["Maltepe","933",5,3],
+  ["Mecidiyeköy","101",7,3],["Mecidiyeköy","102",7,3],["Mecidiyeköy","103-104",20,4],
+  ["Mecidiyeköy","105",11,5],["Mecidiyeköy","106",10,5],["Mecidiyeköy","107",10,5],
+  ["Mecidiyeköy","108",11,5],["Mecidiyeköy","109",11,5],["Mecidiyeköy","110",11,5],
+  ["Mecidiyeköy","111-115",48,5],
+  ["Ümraniye-1","1001",20,4],["Ümraniye-1","1002",20,4],["Ümraniye-1","1003",56,5],
+  ["Ümraniye-1","1004",25,5],["Ümraniye-1","1005",20,3],["Ümraniye-1","1006",21,3],
+  ["Ümraniye-1","1007",22,3],["Ümraniye-1","1008",9,3],["Ümraniye-1","1009",15,3],
+  ["Ümraniye-1","1010",9,3],["Ümraniye-1","1011",23,5],["Ümraniye-1","1012",5,3],
+  ["Ümraniye-1","1013",16,5],["Ümraniye-1","1014",4,3],["Ümraniye-1","1015",15,5],
+  ["Ümraniye-1","1016",5,3],["Ümraniye-1","1017",23,5],["Ümraniye-1","1018",7,3],
+  ["Ümraniye-1","1019",17,5],["Ümraniye-1","1020",6,3],["Ümraniye-1","1021",19,5],
+  ["Ümraniye-1","1022",19,3],["Ümraniye-1","1023",20,5],
+  ["Ümraniye-11","101",54,5],["Ümraniye-11","102-103",84,5],["Ümraniye-11","104",11,4],
+  ["Ümraniye-11","105-106",26,5],["Ümraniye-11","107",11,5],["Ümraniye-11","108",12,4],
+  ["Ümraniye-11","109",30,5],["Ümraniye-11","110",18,5],["Ümraniye-11","111",11,5],
+  ["Ümraniye-11","112",8,5],["Ümraniye-11","113",12,5],["Ümraniye-11","114",14,3],
+  ["Ümraniye-11","115",14,3],["Ümraniye-11","116",9,3],["Ümraniye-11","117",7,3],
+  ["Ümraniye-11","118",13,3],["Ümraniye-11","119",11,3],
+];
+
+const SEREFIYE = { 3: 0.85, 4: 1.0, 5: 1.1 };
+const SEREFIYE_LABEL = { 3: "Düşük (İç Oda)", 4: "Standart", 5: "Yüksek (Pencereli)" };
+const DOLULUK = {
+  "%0-24 (Çok Düşük)": 0.85,
+  "%25-49 (Düşük)": 0.95,
+  "%50-79 (Orta)": 1.0,
+  "%80-89 (Yüksek)": 1.1,
+  "%90+ (Maksimum)": 1.2,
+};
+const SUBE_PARAM = {
+  "Ataköy":      { gider: 720000, karPct: 0.075, bazM2: 3400 },
+  "Ataşehir":    { gider: 280000, karPct: 0.10,  bazM2: 1600 },
+  "Maltepe":     { gider: 850000, karPct: 0.10,  bazM2: 3200 },
+  "Mecidiyeköy": { gider: 750000, karPct: 0.10,  bazM2: 4300 },
+  "Ümraniye-1":  { gider: 2000000, karPct: 0.10, bazM2: 3400 },
+  "Ümraniye-11": { gider: 700000, karPct: 0.10,  bazM2: 3300 },
+};
+
+// ══════════════════════════════════════════════
+//  HELPER
+// ══════════════════════════════════════════════
+const fmt = n => new Intl.NumberFormat('tr-TR').format(Math.round(n));
+const getRadio = name => document.querySelector(`input[name="${name}"]:checked`)?.value;
+
+// ══════════════════════════════════════════════
+//  ŞUBE DEĞİŞTİ — Oda listesini doldur
+// ══════════════════════════════════════════════
+function onSubeChange() {
+  const sube = document.getElementById('sube').value;
+  const odaSel = document.getElementById('oda');
+  odaSel.innerHTML = '<option value="">— Oda seçin —</option>';
+
+  if (!sube) { odaSel.disabled = true; return; }
+
+  const odalar = ODALAR.filter(r => r[0] === sube);
+  odalar.forEach(([, no]) => {
+    const o = document.createElement('option');
+    o.value = no; o.textContent = `No: ${no}`;
+    odaSel.appendChild(o);
+  });
+  odaSel.disabled = false;
+
+  // chips temizle
+  ['chip-m2','chip-serefiye','chip-serefiye-kat'].forEach(id => document.getElementById(id).textContent = '—');
+  document.getElementById('result-panel').style.display = 'none';
+  document.getElementById('hesapla-wrap').style.display = 'none';
+}
+
+// ══════════════════════════════════════════════
+//  ODA DEĞİŞTİ — Chip'leri güncelle
+// ══════════════════════════════════════════════
+function onOdaChange() {
+  const sube = document.getElementById('sube').value;
+  const oda  = document.getElementById('oda').value;
+  if (!oda) return;
+
+  const row = ODALAR.find(r => r[0] === sube && r[1] === oda);
+  if (!row) return;
+  const [, , m2, serefiye] = row;
+  const sKat = SEREFIYE[serefiye] ?? 1;
+
+  document.getElementById('chip-m2').textContent       = `${m2} m²`;
+  document.getElementById('chip-serefiye').textContent = `${serefiye} puan — ${SEREFIYE_LABEL[serefiye] ?? ''}`;
+  document.getElementById('chip-serefiye-kat').textContent = `${sKat}`;
+
+  document.getElementById('hesapla-wrap').style.display = 'block';
+  hesapla();
+}
+
+// ══════════════════════════════════════════════
+//  HESAPLA
+// ══════════════════════════════════════════════
+function hesapla() {
+  const sube   = document.getElementById('sube').value;
+  const odaNo  = document.getElementById('oda').value;
+  if (!sube || !odaNo) return;
+
+  const row = ODALAR.find(r => r[0] === sube && r[1] === odaNo);
+  if (!row) return;
+  const [, , m2, serefiye] = row;
+
+  const dolulukVal = getRadio('doluluk') ?? '%50-79 (Orta)';
+  const brokerVal  = getRadio('broker')  ?? 'Hayır';
+  const odemeVal   = getRadio('odeme')   ?? 'Aylık';
+
+  const sKat  = SEREFIYE[serefiye] ?? 1;
+  const dKat  = DOLULUK[dolulukVal] ?? 1;
+  const bKat  = brokerVal === 'Evet' ? 1.1 : 1.0;
+  const oKat  = odemeVal === 'Aylık' ? 1.0 : odemeVal === '6 Aylık Peşin' ? 0.95 : 0.90;
+  const p     = SUBE_PARAM[sube];
+
+  // Standart aylık = bazM2 * m2 * sKat * dKat * (1 + karPct)
+  const standart = p.bazM2 * m2 * sKat * dKat * (1 + p.karPct);
+  // Taban fiyat: hedef kârın %20'si esas → karPct * 0.2
+  const taban    = p.bazM2 * m2 * sKat * dKat * (1 + p.karPct * 0.2);
+  // Final teklif
+  const aylik    = standart * bKat * oKat;
+  const altıAy   = aylik * 6;
+  const yillik   = aylik * 12;
+
+  // UI güncelle
+  document.getElementById('res-aylik').textContent   = `₺ ${fmt(aylik)}`;
+  document.getElementById('res-6ay').textContent     = fmt(altıAy);
+  document.getElementById('res-yillik').textContent  = fmt(yillik);
+  document.getElementById('res-standart').textContent= fmt(standart);
+  document.getElementById('res-taban').textContent   = fmt(taban);
+
+  document.getElementById('d-sube').textContent       = sube;
+  document.getElementById('d-oda').textContent        = `No: ${odaNo}`;
+  document.getElementById('d-m2').textContent         = `${m2} m²`;
+  document.getElementById('d-serefiyekat').textContent= sKat.toFixed(2);
+  document.getElementById('d-dolulukkat').textContent = dKat.toFixed(2);
+  document.getElementById('d-brokerkat').textContent  = bKat.toFixed(2);
+  document.getElementById('d-odemekat').textContent   = oKat.toFixed(2);
+  document.getElementById('d-bazfiyat').textContent   = `₺ ${fmt(p.bazM2)}/m²`;
+
+  const panel = document.getElementById('result-panel');
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ══════════════════════════════════════════════
+//  PDF İNDİR — canvas tabanlı, dış kütüphane yok
+// ══════════════════════════════════════════════
+function indir() {
+  const sube    = document.getElementById('d-sube').textContent;
+  const odaNo   = document.getElementById('d-oda').textContent;
+  const m2      = document.getElementById('d-m2').textContent;
+  const aylik   = document.getElementById('res-aylik').textContent;
+  const altiAy  = document.getElementById('res-6ay').textContent;
+  const yillik  = document.getElementById('res-yillik').textContent;
+  const taban   = document.getElementById('res-taban').textContent;
+  const standart= document.getElementById('res-standart').textContent;
+  const sKat    = document.getElementById('d-serefiyekat').textContent;
+  const dKat    = document.getElementById('d-dolulukkat').textContent;
+  const bKat    = document.getElementById('d-brokerkat').textContent;
+  const oKat    = document.getElementById('d-odemekat').textContent;
+  const bazFiy  = document.getElementById('d-bazfiyat').textContent;
+  const broker  = getRadio('broker')  ?? '—';
+  const odeme   = getRadio('odeme')   ?? '—';
+  const doluluk = getRadio('doluluk') ?? '—';
+  const tarih   = new Date().toLocaleDateString('tr-TR');
+
+  // A4 @ 2x çözünürlük: 794x1123 px (96dpi), 2x = 1588x2246
+  const SCALE = 2;
+  const W = 794 * SCALE, H = 1123 * SCALE;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const c = canvas.getContext('2d');
+  c.scale(SCALE, SCALE);
+  const w = 794; // çizim koordinatları px cinsinden
+
+  // ── ARKA PLAN
+  c.fillStyle = '#FFFFFF';
+  c.fillRect(0, 0, w, 1123);
+
+  // ── HEADER BANT
+  c.fillStyle = '#E8001D';
+  c.fillRect(0, 0, w, 90);
+
+  // Logo kutusu
+  c.fillStyle = 'rgba(0,0,0,0.25)';
+  c.fillRect(32, 18, 54, 54);
+  c.fillStyle = '#FFFFFF';
+  c.font = 'bold 22px Arial';
+  c.textAlign = 'center';
+  c.fillText('JO', 59, 51);
+
+  // Başlık metinleri
+  c.textAlign = 'left';
+  c.fillStyle = '#FFFFFF';
+  c.font = 'bold 28px Arial';
+  c.fillText('JOKER OFİS', 100, 44);
+  c.font = '13px Arial';
+  c.fillStyle = 'rgba(255,255,255,0.75)';
+  c.fillText('OFİS TEKLİF FORMU — DİNAMİK FİYATLAMA', 100, 66);
+
+  // Tarih (sağ)
+  c.textAlign = 'right';
+  c.fillStyle = 'rgba(255,255,255,0.85)';
+  c.font = '11px Arial';
+  c.fillText(`Tarih: ${tarih}`, w - 32, 40);
+  c.fillText('Dahili Kullanım · Gizlidir', w - 32, 58);
+  c.textAlign = 'left';
+
+  // ── ANA FİYAT KUTUSU
+  c.fillStyle = '#1A1A1A';
+  c.fillRect(32, 110, w - 64, 110);
+
+  // sol kırmızı şerit
+  c.fillStyle = '#E8001D';
+  c.fillRect(32, 110, 6, 110);
+
+  c.textAlign = 'center';
+  c.fillStyle = '#888888';
+  c.font = 'bold 11px Arial';
+  c.fillText('AYLIK TEKLİF FİYATI (KDV HARİÇ)', w / 2, 142);
+
+  c.fillStyle = '#FF3355';
+  c.font = 'bold 56px Arial';
+  c.fillText(aylik, w / 2, 198);
+
+  c.fillStyle = '#555555';
+  c.font = '13px Arial';
+  c.fillText('Türk Lirası / Ay', w / 2, 218);
+  c.textAlign = 'left';
+
+  // ── FIYAT ÖZET KUTULARI (3'lü)
+  const boxY = 240, boxH = 70, boxW = (w - 64 - 16) / 3;
+  const boxes = [
+    { label: 'STANDART AYLIK', val: `₺ ${standart}` },
+    { label: '6 AYLIK TOPLAM', val: `₺ ${altiAy}` },
+    { label: 'YILLIK TOPLAM', val: `₺ ${yillik}` },
+  ];
+  boxes.forEach((b, i) => {
+    const bx = 32 + i * (boxW + 8);
+    c.fillStyle = '#F5F5F5';
+    c.fillRect(bx, boxY, boxW, boxH);
+    c.fillStyle = '#999';
+    c.font = 'bold 9px Arial';
+    c.textAlign = 'center';
+    c.fillText(b.label, bx + boxW / 2, boxY + 20);
+    c.fillStyle = '#111';
+    c.font = 'bold 18px Arial';
+    c.fillText(b.val, bx + boxW / 2, boxY + 48);
+  });
+  c.textAlign = 'left';
+
+  // ── BÖLÜM YARDIMCI FONKSİYONU
+  let y = 330;
+  function section(title) {
+    c.fillStyle = '#1A1A1A';
+    c.fillRect(32, y, w - 64, 26);
+    c.fillStyle = '#E8001D';
+    c.fillRect(32, y, 4, 26);
+    c.fillStyle = '#FFFFFF';
+    c.font = 'bold 11px Arial';
+    c.fillText(title, 46, y + 17);
+    y += 26;
+  }
+
+  function row2col(label1, val1, label2, val2) {
+    const colW = (w - 64) / 2;
+    [[label1, val1, 32], [label2, val2, 32 + colW]].forEach(([lbl, val, x]) => {
+      if (!lbl) return;
+      c.fillStyle = '#F8F8F8';
+      c.fillRect(x, y, colW - 4, 30);
+      c.fillStyle = '#999';
+      c.font = '10px Arial';
+      c.fillText(lbl, x + 10, y + 13);
+      c.fillStyle = '#111';
+      c.font = 'bold 13px Arial';
+      c.fillText(val, x + 10, y + 26);
+    });
+    y += 34;
+  }
+
+  // ── ODA BİLGİLERİ
+  section('ODA BİLGİLERİ');
+  y += 8;
+  row2col('ŞUBE', sube, 'ODA NO', odaNo);
+  row2col('ALAN', m2, 'DOLULUK', doluluk);
+  row2col('BROKER', broker, 'ÖDEME VADESİ', odeme);
+  y += 8;
+
+  // ── KATSAYILAR
+  section('HESAPLAMA KATSAYILARI');
+  y += 8;
+  row2col('ŞEREFİYE KATSAYISI', sKat, 'DOLULUK KATSAYISI', dKat);
+  row2col('BROKER KATSAYISI', bKat, 'ÖDEME KATSAYISI', oKat);
+  row2col('BAZ m² FİYATI', bazFiy, '', '');
+  y += 8;
+
+  // ── FİYAT ÖZET
+  section('FİYAT HESABI');
+  y += 8;
+  row2col('STANDART AYLIK FİYAT', `₺ ${standart}`, 'FİNAL AYLIK TEKLİF', aylik);
+  row2col('6 AYLIK TOPLAM', `₺ ${altiAy}`, 'YILLIK TOPLAM', `₺ ${yillik}`);
+  y += 8;
+
+  // ── TABAN FİYAT UYARI
+  c.fillStyle = '#FFFBEA';
+  c.fillRect(32, y, w - 64, 52);
+  c.fillStyle = '#D4A843';
+  c.fillRect(32, y, 4, 52);
+  c.strokeStyle = '#E8C55A';
+  c.lineWidth = 1;
+  c.strokeRect(32, y, w - 64, 52);
+  c.fillStyle = '#7A5A00';
+  c.font = 'bold 11px Arial';
+  c.fillText('⚠  TABAN FİYAT UYARISI', 46, y + 18);
+  c.fillStyle = '#5C4000';
+  c.font = '11px Arial';
+  c.fillText(`Bu teklif için minimum kabul edilebilir fiyat: ${taban} ₺/ay`, 46, y + 36);
+  c.fillStyle = '#999';
+  c.font = '9px Arial';
+  c.fillText("Taban fiyat, hedef kârın %20'si esas alınarak hesaplanmıştır.", 46, y + 48);
+  y += 68;
+
+  // ── İMZA ALANLARI
+  const sigY = y + 10;
+  const sigW = (w - 64 - 16) / 2;
+  ['HAZIRLAYAN PERSONEL', 'YÖNETİCİ ONAYI'].forEach((lbl, i) => {
+    const sx = 32 + i * (sigW + 16);
+    c.fillStyle = '#F5F5F5';
+    c.fillRect(sx, sigY, sigW, 70);
+    c.fillStyle = '#CCC';
+    c.font = 'bold 9px Arial';
+    c.textAlign = 'center';
+    c.fillText(lbl, sx + sigW / 2, sigY + 16);
+    c.strokeStyle = '#DDD';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(sx + 20, sigY + 55);
+    c.lineTo(sx + sigW - 20, sigY + 55);
+    c.stroke();
+    c.fillStyle = '#BBB';
+    c.font = '9px Arial';
+    c.fillText('İmza / Tarih', sx + sigW / 2, sigY + 67);
+  });
+  c.textAlign = 'left';
+
+  // ── FOOTER
+  c.fillStyle = '#1A1A1A';
+  c.fillRect(0, 1083, w, 40);
+  c.fillStyle = '#555';
+  c.font = '10px Arial';
+  c.textAlign = 'center';
+  c.fillText('Joker Ofis · Dinamik Fiyatlama Sistemi · Dahili Kullanım — Gizlidir', w / 2, 1100);
+  c.fillStyle = '#444';
+  c.font = '9px Arial';
+  c.fillText(`Oluşturulma: ${tarih}`, w / 2, 1115);
+  c.textAlign = 'left';
+
+  // ── Canvas → PDF (data URL üzerinden print penceresi)
+  const imgData = canvas.toDataURL('image/png', 1.0);
+
+  // Yeni pencerede yazdır
+  const win = window.open('', '_blank');
+  if (!win) { alert('Lütfen tarayıcıda açılır pencereye izin verin, ardından tekrar deneyin.'); return; }
+
+  const odaKlean = odaNo.replace(/[^a-z0-9]/gi, '_');
+  const subeKlean = sube.replace(/[^a-z0-9]/gi, '_');
+
+  win.document.write(`<!DOCTYPE html>
+<html><head>
+<title>JokerOfis_Teklif_${subeKlean}_${odaKlean}</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#fff; }
+  img { width:100%; display:block; }
+  .toolbar {
+    position:fixed; top:0; left:0; right:0;
+    background:#E8001D; color:#fff;
+    padding:10px 20px; display:flex; gap:12px; align-items:center;
+    font-family:Arial; font-size:14px; z-index:999;
+  }
+  .toolbar button {
+    background:#fff; color:#E8001D;
+    border:none; padding:7px 18px; font-weight:bold; cursor:pointer;
+    font-size:13px;
+  }
+  .toolbar button:hover { background:#f0f0f0; }
+  .content { padding-top:52px; }
+  @media print {
+    .toolbar { display:none; }
+    .content { padding-top:0; }
+    img { width:100%; height:auto; }
+  }
+</style>
+
+</head><body>
+<div class="toolbar">
+  <strong>JOKER OFİS — Teklif Formu</strong>
+  <button onclick="window.print()">🖨 Yazdır / PDF Kaydet</button>
+  <button onclick="dl()">⬇ PNG İndir</button>
+  <span style="margin-left:auto;opacity:0.8;font-size:12px">Yazdır seçeneğinde "PDF olarak kaydet" seçin</span>
+</div>
+<div class="content">
+  <img src="${imgData}" alt="Teklif">
+</div>
+<script>
+function dl(){
+  const a=document.createElement('a');
+  a.href='${imgData}';
+  a.download='JokerOfis_Teklif_${subeKlean}_${odaKlean}_${tarih.replace(/\./g,'')}.png';
+  a.click();
+}
+<\/script>
+</body></html>`);
+  win.document.close();
+}
+
+// ══════════════════════════════════════════════
+//  SIFIRLA
+// ══════════════════════════════════════════════
+function sifirla() {
+document.getElementById(‘sube’).value = ‘’;
+document.getElementById(‘oda’).innerHTML = ‘<option value="">— Önce şube seçin —</option>’;
+document.getElementById(‘oda’).disabled = true;
+[‘chip-m2’,‘chip-serefiye’,‘chip-serefiye-kat’].forEach(id => document.getElementById(id).textContent = ‘—’);
+document.getElementById(‘result-panel’).style.display = ‘none’;
+document.getElementById(‘hesapla-wrap’).style.display = ‘none’;
+document.getElementById(‘d3’).checked = true;
+document.getElementById(‘b1’).checked = true;
+document.getElementById(‘o1’).checked = true;
+window.scrollTo({ top: 0, behavior: ‘smooth’ });
+}
+</script>
+
+</body>
+</html>
